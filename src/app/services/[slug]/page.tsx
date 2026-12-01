@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HeroWaterEffects } from "@/components/hero-water-effects";
 import { whatsappLink } from "@/data/site";
 import { getSiteContent } from "@/sanity/site-content";
 
@@ -16,17 +15,11 @@ export async function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: ServicePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const { services } = await getSiteContent();
-  const service = services.find((item) => item.slug === slug);
-
-  if (!service) {
-    return { title: "Service not found" };
-  }
-
+  const service = services.find((s) => s.slug === slug);
+  if (!service) return { title: "Service not found" };
   return {
     title: `${service.title} | Oasis Irrigation Solutions`,
     description: service.detailIntro,
@@ -36,108 +29,123 @@ export async function generateMetadata({
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
   const { services } = await getSiteContent();
-  const service = services.find((item) => item.slug === slug);
-
-  if (!service) {
-    notFound();
-  }
+  const service = services.find((s) => s.slug === slug);
+  if (!service) notFound();
 
   return (
-    <>
-      <section className="page-hero service-page-hero">
-        <HeroWaterEffects />
-        <div className="page-width page-hero-inner">
-          <div>
-            <span className="eyebrow">
-              <Link href="/services/">Services</Link> / {service.title}
-            </span>
-            <h1>{service.title}</h1>
-            <p>{service.detailIntro}</p>
-            <div className="page-hero-actions">
-              <Link
-                className="button button-small"
-                href={whatsappLink(
-                  `Hello Oasis, I would like to discuss ${service.title.toLowerCase()} for my farm.`
-                )}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={16} aria-hidden="true" />
-                Enquire about this service
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div className="page-hero-image-card">
-            <Image
-              src={service.image}
-              alt={service.alt}
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, 40vw"
-            />
-            <span className="page-hero-image-shade" />
-            <span className="page-hero-image-caption">{service.alt}</span>
-          </div>
+    <div className="v2">
+
+      {/* PAGE HEADER */}
+      <section className="v2-page-hero">
+        <div className="v2-page-hero__bg">
+          <Image
+            src={service.image} alt={service.alt}
+            fill priority className="v2-page-hero__img" sizes="100vw"
+          />
+          <div className="v2-page-hero__scrim" />
+        </div>
+        <div className="page-width v2-page-hero__inner">
+          <p className="v2-eyebrow">
+            <Link href="/services/" style={{ color: "inherit" }}>Services</Link>
+            {" / "}{service.title}
+          </p>
+          <h1>{service.title}</h1>
+          <p className="v2-page-hero__lead">{service.detailIntro}</p>
+          <Link
+            href={whatsappLink(`Hello Oasis, I would like to discuss ${service.title.toLowerCase()} for my farm.`)}
+            target="_blank" rel="noreferrer"
+            className="v2-btn v2-btn--light v2-page-hero__cta"
+          >
+            <MessageCircle size={16} /> Enquire about this service
+          </Link>
         </div>
       </section>
-      <section className="section service-page-information">
-        <div className="page-width service-page-information-inner">
-          <div>
-            <span className="eyebrow">What to consider</span>
+
+      {/* DETAIL — points + checklist */}
+      <section className="v2-section v2-svc-info">
+        <div className="page-width v2-svc-info__inner">
+          <div className="v2-svc-info__points">
+            <span className="v2-label">What to consider</span>
             <h2>Planning around your farm and equipment.</h2>
-            <ul className="service-page-points">
+            <ul className="v2-svc-points">
               {service.detailPoints.map((point) => (
                 <li key={point}>
-                  <Check size={17} aria-hidden="true" />
+                  <span className="v2-svc-points__check"><Check size={15} /></span>
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <aside className="service-page-checklist">
-            <span className="eyebrow">Helpful details to share</span>
+          <aside className="v2-svc-checklist">
+            <span className="v2-label">Helpful details to share</span>
             <h2>Start with what you know.</h2>
             <p>
               These details help make the conversation specific to your setup.
-              If you are unsure, share what you have and ask us what else may be
-              useful.
+              If you are unsure, share what you have and ask us what else may be useful.
             </p>
-            <ul>
+            <ul className="v2-svc-checklist__list">
               {service.detailChecklist.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link className="text-link" href="/services/">
-              <ArrowLeft size={15} aria-hidden="true" />
-              View all services
+            <Link href="/services/" className="v2-svc-back">
+              <ArrowLeft size={15} /> All services
             </Link>
           </aside>
         </div>
       </section>
-      <section className="section service-photo-section">
+
+      {/* FIELD PHOTOS */}
+      <section className="v2-section v2-svc-photos">
         <div className="page-width">
-          <div className="service-photo-heading">
-            <span className="eyebrow">From the field</span>
+          <div className="v2-sec-head">
+            <span className="v2-label">From the field</span>
             <h2>More from {service.title.toLowerCase()}.</h2>
           </div>
-          <div className="service-photo-grid">
+          <div className="v2-svc-photo-grid">
             {service.detailPhotos.map((photo) => (
-              <figure className="service-photo-card" key={photo.image}>
-                <div className="service-photo-image">
-                  <Image
-                    src={photo.image}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                  />
-                </div>
+              <figure className="v2-svc-photo" key={photo.image}>
+                <Image
+                  src={photo.image} alt={photo.alt} fill
+                  sizes="(max-width:640px) 100vw, (max-width:1050px) 50vw, 33vw"
+                />
+                <div className="v2-gal-item__shade" />
                 <figcaption>{photo.caption}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
-    </>
+
+      {/* CTA */}
+      <section className="v2-cta">
+        <div className="v2-cta__bg">
+          <Image src="/images/farm-irrigation.webp" alt="Farm irrigation in Uganda" fill sizes="100vw" className="v2-cta__bg-img" />
+          <div className="v2-cta__overlay" />
+        </div>
+        <div className="page-width v2-cta__inner">
+          <div className="v2-cta__copy">
+            <p className="v2-label" style={{ color: "#b5e48c" }}>Ready to start?</p>
+            <h2>Tell us about your farm.</h2>
+            <p className="v2-cta__lead">
+              Contact Oasis to discuss {service.title.toLowerCase()} for your farm in Uganda.
+            </p>
+          </div>
+          <div className="v2-cta__actions">
+            <Link
+              href={whatsappLink(`Hello Oasis, I'd like to discuss ${service.title.toLowerCase()} for my farm.`)}
+              target="_blank" rel="noreferrer"
+              className="v2-btn v2-btn--light"
+            >
+              <MessageCircle size={17} /> Chat on WhatsApp
+            </Link>
+            <Link href="/services/" className="v2-btn v2-btn--ghost">
+              <ArrowLeft size={16} /> All services
+            </Link>
+          </div>
+        </div>
+      </section>
+
+    </div>
   );
 }

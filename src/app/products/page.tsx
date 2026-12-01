@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowRight, BadgeCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCatalogue } from "@/components/product-catalogue";
-import { SectionHeading } from "@/components/section-heading";
-import { HeroWaterEffects } from "@/components/hero-water-effects";
 import { getSiteContent } from "@/sanity/site-content";
 
 export const metadata: Metadata = {
@@ -17,62 +15,55 @@ export default async function ProductsPage() {
   const { products } = await getSiteContent();
 
   return (
-    <>
-      <section className="page-hero">
-        <HeroWaterEffects />
-        <div className="page-width page-hero-inner">
-          <div>
-            <span className="eyebrow">Products / Irrigation essentials</span>
-            <h1>Good systems start with the right components.</h1>
-            <p>
-              Browse a selection of irrigation products and ask us about
-              availability, compatibility and pricing for your project.
-            </p>
-            <div className="page-hero-actions">
-              <Link className="subtle-link" href="/contact/">
-                Need help choosing? <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div className="page-hero-image-card">
-            <Image
-              src="/images/irrigation-mainline-connections.webp"
-              alt="Blue drip-line connectors installed in a larger irrigation pipe"
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, 32vw"
-            />
-            <span className="page-hero-image-shade" />
-            <span className="page-hero-image-caption">
-              Irrigation components for your system
-            </span>
-          </div>
+    <div className="v2">
+
+      {/* PAGE HEADER */}
+      <section className="v2-page-hero">
+        <div className="v2-page-hero__bg">
+          <Image
+            src="/images/irrigation-mainline-connections.webp"
+            alt="Blue drip-line connectors installed in a larger irrigation pipe"
+            fill priority className="v2-page-hero__img" sizes="100vw"
+          />
+          <div className="v2-page-hero__scrim" />
+        </div>
+        <div className="page-width v2-page-hero__inner">
+          <p className="v2-eyebrow">Products / Irrigation essentials</p>
+          <h1>Good systems start with the right components.</h1>
+          <p className="v2-page-hero__lead">
+            Browse a selection of irrigation products and ask us about
+            availability, compatibility and pricing for your project.
+          </p>
+          <Link href="/contact/" className="v2-page-hero__link">
+            Need help choosing? <ArrowUpRight size={15} />
+          </Link>
         </div>
       </section>
-      <section className="section catalogue-section">
+
+      {/* CATALOGUE */}
+      <section className="v2-section v2-catalogue">
         <div className="page-width">
-          <div className="catalogue-heading">
-            <SectionHeading
-              eyebrow="Browse the range"
-              title="Irrigation products"
-              description="Find irrigation fittings, pumps, pipes and water storage by category. Ask Oasis about product details and current availability."
-            />
-            <span className="catalogue-count">
+          <div className="v2-sec-head v2-sec-head--row">
+            <div>
+              <span className="v2-label">Browse the range</span>
+              <h2>Irrigation products.</h2>
+            </div>
+            <span className="v2-catalogue-count">
               {String(products.length).padStart(2, "0")} products
             </span>
           </div>
           <ProductCatalogue items={products} />
         </div>
       </section>
-      <section className="catalogue-note">
-        <div className="page-width catalogue-note-inner">
-          <BadgeCheck size={21} aria-hidden="true" />
-          <p>
-            Product details and availability may vary. Contact Oasis to confirm
-            what is right for your project.
-          </p>
+
+      {/* NOTE */}
+      <div className="v2-catalogue-note">
+        <div className="page-width v2-catalogue-note__inner">
+          <BadgeCheck size={20} />
+          <p>Product details and availability may vary. Contact Oasis to confirm what is right for your project.</p>
         </div>
-      </section>
-    </>
+      </div>
+
+    </div>
   );
 }
