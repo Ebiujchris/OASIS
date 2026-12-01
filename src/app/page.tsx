@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
-  ClipboardList,
   Droplets,
   Leaf,
   MapPin,
@@ -11,7 +10,6 @@ import {
   ShieldCheck,
   Sprout,
   Sun,
-  Truck,
   Users,
   Wrench,
 } from "lucide-react";
@@ -20,545 +18,347 @@ import Link from "next/link";
 import { company, whatsappLink } from "@/data/site";
 import { getSiteContent } from "@/sanity/site-content";
 
-const defaultMetadata: Metadata = {
+export const metadata: Metadata = {
   title: "Oasis Irrigation Solutions | Smart Irrigation for Uganda",
   description:
     "Practical drip irrigation products, expert installation and farm support for growers across Uganda. Offices in Kampala and Gulu.",
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { homePage } = await getSiteContent();
-  return {
-    title: homePage?.metaTitle || defaultMetadata.title,
-    description: homePage?.metaDescription || defaultMetadata.description,
-  };
-}
-
-const howItWorks = [
-  {
-    icon: ClipboardList,
-    step: "01",
-    title: "Tell us about your farm",
-    body: "Share your crop type, water source, field size and what you need help with. No technical knowledge required.",
-  },
-  {
-    icon: Wrench,
-    step: "02",
-    title: "We plan the right system",
-    body: "Our team reviews the details and recommends suitable equipment, pipe routes and installation support.",
-  },
-  {
-    icon: Truck,
-    step: "03",
-    title: "We deliver & install",
-    body: "Equipment is sourced and our team installs it on-site. We stay available for maintenance and follow-up support.",
-  },
+const services = [
+  { n: "01", label: "Irrigation Planning & Installation", href: "/services/irrigation/" },
+  { n: "02", label: "Boreholes & Water Supply",          href: "/services/boreholes/" },
+  { n: "03", label: "Water Pumps",                       href: "/services/water-pumps/" },
+  { n: "04", label: "Solar Equipment",                   href: "/services/solar-equipment/" },
+  { n: "05", label: "Repairs & Maintenance",             href: "/services/repairs-maintenance/" },
+  { n: "06", label: "Irrigation Product Guidance",       href: "/services/product-guidance/" },
 ];
 
-const frequentlyAskedQuestions = [
-  {
-    question: "What should I share when I first contact Oasis?",
-    answer:
-      "Tell us what you grow, your farm location, available water source and the area you want to irrigate. If you are unsure about any detail, just share what you know.",
-  },
-  {
-    question: "Can you help me choose an irrigation system?",
-    answer:
-      "Yes. We start by understanding your crops, field layout and water source, then discuss suitable products, planning and installation support.",
-  },
-  {
-    question: "Which crops do you typically work with?",
-    answer:
-      "We work with a wide range of Ugandan crops including maize, vegetables, horticulture, coffee, and greenhouse operations. Drip irrigation suits most crop types — share what you grow and we will advise on the right approach.",
-  },
-  {
-    question: "Do you support farms outside Kampala and Gulu?",
-    answer:
-      "Oasis serves growers throughout Uganda. Contact the team with your location and project details to discuss the support available for your farm.",
-  },
-  {
-    question: "Can I ask about one product or service?",
-    answer:
-      "Absolutely. You can enquire about a specific product or service, or describe your project if you are still deciding what you need.",
-  },
+const stats = [
+  { value: "2", label: "Offices in Uganda" },
+  { value: "Drip", label: "Precision Systems" },
+  { value: "Solar", label: "Off-grid Pumping" },
+  { value: "Kampala", label: "& Gulu" },
 ];
 
-const whyOasis = [
+const reasons = [
   {
     icon: Sprout,
     title: "Farm-focused",
-    body: "Every system is designed around your crops, field layout and water source — not a generic catalogue recommendation.",
+    body: "Every system is designed around your crops, field layout and water source — not a generic catalogue pick.",
   },
   {
     icon: Wrench,
-    title: "Practical expertise",
-    body: "We support you from the first question through planning, installation and long-term maintenance.",
+    title: "Full-service support",
+    body: "From planning and installation through to maintenance and repairs — one team, all stages.",
   },
   {
     icon: Droplets,
-    title: "Water-conscious",
-    body: "Drip systems and efficient equipment help your farm use the water you have — less waste, more reliable yield.",
+    title: "Water-efficient",
+    body: "Drip systems deliver water directly to root zones, cutting waste and improving yield.",
   },
   {
     icon: Users,
-    title: "Local support",
-    body: "Based in Kampala and Gulu, we work with growers across Uganda and understand local farm conditions.",
-  },
-];
-
-const pillars = [
-  {
-    icon: Droplets,
-    label: "Drip Systems",
-    text: "Precision water delivery directly to root zones — less waste, more yield.",
+    title: "Local to Uganda",
+    body: "Based in Kampala and Gulu, we understand Ugandan farms, crops and growing conditions.",
   },
   {
     icon: Sun,
-    label: "Solar Pumping",
-    text: "Off-grid solar water pumps for farms away from the mains grid.",
-  },
-  {
-    icon: Wrench,
-    label: "Installation",
-    text: "Full on-site planning, pipe laying and system commissioning.",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Maintenance",
-    text: "Ongoing repairs, part replacements and system health checks.",
-  },
-  {
-    icon: Droplets,
-    label: "Water Storage",
-    text: "Tanks and storage options to help manage water for farm use.",
+    title: "Solar-ready",
+    body: "Off-grid farms covered. Solar pumping options for boreholes and water supply systems.",
   },
   {
     icon: Leaf,
-    label: "Boreholes & Water Supply",
-    text: "Water supply from boreholes and other sources connected to tanks, pumps and irrigation.",
+    title: "Long-term thinking",
+    body: "We plan systems that work with Uganda's seasons, soils and farm water realities.",
   },
-];
-
-const tickerItems = [
-  "Drip Irrigation",
-  "Solar Pumps",
-  "Boreholes",
-  "Water Storage",
-  "Pipe Fittings",
-  "Valves & Fittings",
-  "Installation",
-  "Repairs",
 ];
 
 export default async function HomePage() {
   const content = await getSiteContent();
-  const homePage = content.homePage;
-  const featuredProducts = content.products.filter((product) => product.featured);
-  const homepageTickerItems = homePage?.tickerItems ?? tickerItems;
-  const homepagePillars = homePage?.pillars ?? pillars;
-  const homepageSteps = homePage?.processSteps ?? howItWorks;
-  const homepageFaqs = homePage?.faqs ?? frequentlyAskedQuestions;
-  const heroPhone =
-    homePage?.heroPhoneDisplay?.replace(/[^\d+]/g, "") || company.phone;
-  const approachPoints = homePage?.approachPoints ?? [
-    "Crop type and spacing — maize, horticulture, coffee, greenhouse or other",
-    "Water source — borehole, pond, river or rainwater harvesting",
-    "Field size, terrain and pipe-route options",
-    "Budget, phasing and long-term maintenance support",
-  ];
+  const products = content.products.slice(0, 4);
+  const photos = content.fieldPhotos.slice(0, 8);
 
   return (
-    <div className="hp">
+    <div className="v2">
 
       {/* ══════════════════════════════════════════
-          HERO
+          CINEMATIC HERO — full bleed
       ══════════════════════════════════════════ */}
-      <section className="hp-hero">
-        <div className="hp-water-effects" aria-hidden="true">
-          <span className="hp-water-ripple hp-water-ripple--one" />
-          <span className="hp-water-ripple hp-water-ripple--two" />
-          <svg className="hp-water-drop hp-water-drop--one" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-          <svg className="hp-water-drop hp-water-drop--two" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-          <svg className="hp-water-drop hp-water-drop--three" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-          <svg className="hp-water-drop hp-water-drop--four" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-        </div>
-        <div className="hp-leaf-drips" aria-hidden="true">
-          <svg className="hp-leaf-drip hp-leaf-drip--one" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-          <svg className="hp-leaf-drip hp-leaf-drip--two" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-          <svg className="hp-leaf-drip hp-leaf-drip--three" viewBox="0 0 24 24" fill="none">
-            <path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7Z" />
-          </svg>
-        </div>
-        <div className="hp-hero__body page-width">
-          <div className="hp-hero__copy">
-            <span className="hp-chip">
-              <span className="hp-chip__dot" />
-              {homePage?.heroEyebrow || "Irrigation solutions across Uganda"}
-            </span>
-            <h1 className="hp-hero__h1">
-              {homePage?.heroTitle || (
-                <>
-                  Water your crops<br />
-                  <span className="hp-hero__accent">the smart way.</span>
-                </>
-              )}
-            </h1>
-            <p className="hp-hero__lead">
-              {homePage?.heroLead ||
-                "Drip irrigation, boreholes, solar pumps and full installation support for farms in Kampala, Gulu and across Uganda."}
-            </p>
-            <div className="hp-hero__ctas">
-              <Link
-                href={whatsappLink(homePage?.heroWhatsappMessage || "Hello Oasis, I'd like an irrigation quote for my farm.")}
-                target="_blank" rel="noreferrer"
-                className="hp-cta-btn hp-cta-btn--primary"
-              >
-                <MessageCircle size={18} /> {homePage?.heroPrimaryCta || "Get an irrigation quote"}
-              </Link>
-              <Link href="/products/" className="hp-cta-btn hp-cta-btn--outline">
-                {homePage?.heroSecondaryCta || "Explore products"} <ArrowRight size={17} />
-              </Link>
-            </div>
-            <div className="hp-hero__meta">
-              <span><MapPin size={13} /> {homePage?.heroLocations || "Kampala & Gulu"}</span>
-              <span className="hp-hero__meta-sep" />
-              <a href={`tel:${heroPhone}`}><Phone size={13} /> {homePage?.heroPhoneDisplay || company.phoneDisplay}</a>
-            </div>
-          </div>
-
-          <figure className="hp-hero__visual">
-            <Image
-              src={homePage?.heroImage?.url || "/images/farm-irrigation.webp"}
-              alt={
-                homePage?.heroImage?.alt ||
-                "A grower watering crops in a farm field"
-              }
-              fill
-              priority
-              className="hp-hero__photo"
-              sizes="(max-width: 768px) 100vw, (max-width: 1100px) 45vw, 50vw"
-            />
-            <div className="hp-hero__photo-shade" aria-hidden="true" />
-            <figcaption>
-              <span className="hp-hero__photo-icon">
-                <Droplets size={18} aria-hidden="true" />
-              </span>
-              <span>
-                <strong>{homePage?.heroImageCaption || "Watering crops in the field"}</strong>
-                <small>{homePage?.heroImageNote || "Practical irrigation support across Uganda"}</small>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          TICKER / TRUST BAR
-      ══════════════════════════════════════════ */}
-      <div className="hp-ticker">
-        <div className="hp-ticker__track">
-          {[...homepageTickerItems, ...homepageTickerItems].map((t, i) => (
-            <span key={i} className="hp-ticker__item">
-              <Droplets size={12} />
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* ══════════════════════════════════════════
-          PILLARS — what we cover
-      ══════════════════════════════════════════ */}
-      <section className="hp-section hp-pillars">
-        <div className="page-width">
-          <div className="hp-sec-head">
-            <p className="hp-label">{homePage?.pillarsEyebrow || "What we cover"}</p>
-            <h2>{homePage?.pillarsHeading || "Everything your farm needs."}</h2>
-          </div>
-          <div className="hp-pillars__grid">
-            {homepagePillars.map((p, i) => {
-              const Icon = pillars[i % pillars.length].icon;
-              return (
-                <div
-                  key={`pillar-${i}`}
-                  className="hp-pillar"
-                  style={{ "--i": i } as React.CSSProperties}
-                >
-                  <span className="hp-pillar__icon"><Icon size={22} /></span>
-                  <strong>{p.label}</strong>
-                  <p>{p.text}</p>
-                </div>
-              );
-            })}
-          </div>
-          <div className="hp-coverage-note">
-            <MapPin size={21} aria-hidden="true" />
-            <div>
-              <strong>{homePage?.coverageTitle || "Serving growers throughout Uganda"}</strong>
-              <span>{homePage?.coverageDescription || "Our offices are in Kampala and Gulu."}</span>
-            </div>
-            <Link href="/contact/">
-              {homePage?.coverageLinkLabel || "Talk to our team"} <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          HOW IT WORKS
-      ══════════════════════════════════════════ */}
-      <section className="hp-section hp-how">
-        <div className="page-width">
-          <div className="hp-how__layout">
-            <div className="hp-how__process">
-              <div className="hp-how__heading">
-                <p className="hp-label">{homePage?.processEyebrow || "Simple process"}</p>
-                <h2>{homePage?.processHeading || "From first message to working system."}</h2>
-              </div>
-              <div className="hp-how__grid">
-                {homepageSteps.map((step, i) => {
-                  const Icon = howItWorks[i % howItWorks.length].icon;
-                  return (
-                    <div key={`${step.step}-${i}`} className="hp-how__card" style={{ "--i": i } as React.CSSProperties}>
-                      <span className="hp-how__num">{step.step}</span>
-                      <span className="hp-how__icon"><Icon size={20} /></span>
-                      <h3>{step.title}</h3>
-                      <p>{step.body}</p>
-                      {i < homepageSteps.length - 1 && (
-                        <span className="hp-how__arrow" aria-hidden="true" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="hp-how__cta">
-                <Link
-                  href={whatsappLink(homePage?.processWhatsappMessage || "Hello Oasis, I'd like to discuss an irrigation system for my farm.")}
-                  target="_blank" rel="noreferrer"
-                  className="hp-cta-btn hp-cta-btn--primary"
-                >
-                  <MessageCircle size={18} /> {homePage?.processCtaLabel || "Start the conversation"}
-                </Link>
-              </div>
-            </div>
-            <div className="hp-faq">
-              <div className="hp-how__heading">
-                <p className="hp-label">{homePage?.faqEyebrow || "Quick answers"}</p>
-                <h2>{homePage?.faqHeading || "Frequently asked questions."}</h2>
-              </div>
-              <div className="hp-faq__list">
-                {homepageFaqs.map((item, index) => (
-                  <details className="hp-faq__item" key={`${item.question}-${index}`}>
-                    <summary>
-                      <span className="hp-faq__question">{item.question}</span>
-                      <span className="hp-faq__toggle" aria-hidden="true" />
-                    </summary>
-                    <p className="hp-faq__answer">
-                      <span style={{ "--typing-steps": item.answer.length } as React.CSSProperties}>
-                        {item.answer}
-                      </span>
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          PRODUCTS
-      ══════════════════════════════════════════ */}
-      <section className="hp-section hp-products">
-        <div className="page-width">
-          <div className="hp-sec-head hp-sec-head--row">
-            <div>
-              <p className="hp-label">{homePage?.productsEyebrow || "Products"}</p>
-              <h2>{homePage?.productsHeading || "Quality equipment for every farm."}</h2>
-            </div>
-            <Link href="/products/" className="hp-text-link">
-              {homePage?.productsLinkLabel || "View all products"} <ArrowUpRight size={15} />
-            </Link>
-          </div>
-          <div className="hp-products__grid">
-            {(featuredProducts.length ? featuredProducts : content.products)
-              .slice(0, 6)
-              .map((p, i) => (
-              <article
-                key={p.name}
-                className="hp-prod-card"
-                style={{ "--i": i } as React.CSSProperties}
-              >
-                <div className="hp-prod-card__img">
-                  <Image src={p.image} alt={p.alt} fill
-                    sizes="(max-width:600px) 100vw,(max-width:1024px) 50vw,33vw" />
-                  <div className="hp-prod-card__overlay" />
-                </div>
-                <div className="hp-prod-card__body">
-                  <span className="hp-badge">{p.detail}</span>
-                  <h3>{p.name}</h3>
-                  <p>{p.description}</p>
-                  <Link
-                    href={whatsappLink(`Hello Oasis, I'd like to request a quote for: ${p.name}`)}
-                    target="_blank" rel="noreferrer"
-                    className="hp-text-link hp-text-link--sm"
-                  >
-                    {homePage?.productsCardLinkLabel || "Request a quote"} <ArrowUpRight size={13} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          FEATURE SPLIT — solar water system image
-      ══════════════════════════════════════════ */}
-      <section className="hp-split">
-        <div className="hp-split__img">
+      <section className="v2-hero" aria-label="Hero">
+        <div className="v2-hero__bg">
           <Image
-            src={
-              homePage?.approachImage?.url || "/images/solar-water-system.jpg"
-            }
-            alt={
-              homePage?.approachImage?.alt ||
-              "Solar-powered water system at a Ugandan farm"
-            }
-            fill
-            sizes="55vw"
-            className="hp-split__photo"
+            src="/images/farm-irrigation.webp"
+            alt="A grower watering crops in a Ugandan field"
+            fill priority
+            className="v2-hero__img"
+            sizes="100vw"
           />
-          <div className="hp-split__photo-label">
-            <span>{homePage?.approachImageCaption || "Solar water system · Uganda"}</span>
-          </div>
+          <div className="v2-hero__scrim" aria-hidden="true" />
         </div>
-        <div className="hp-split__copy">
-          <p className="hp-label">{homePage?.approachEyebrow || "The Oasis approach"}</p>
-          <h2>{homePage?.approachHeading || "Good irrigation starts with good questions."}</h2>
-          <p>
-            {homePage?.approachBody ||
-              "Your crops, water source and field layout all shape the right system. We start every project by understanding your farm before recommending any equipment."}
-          </p>
-          <ul className="hp-split__list">
-            {approachPoints.map((point, index) => (
-              <li key={`${point}-${index}`}><span />{point}</li>
-            ))}
-          </ul>
-          <div className="hp-split__ctas">
-            <Link href="/contact/" className="hp-cta-btn hp-cta-btn--primary">
-              {homePage?.approachPrimaryCta || "Start a conversation"} <ArrowUpRight size={17} />
-            </Link>
-            <Link href="/services/" className="hp-cta-btn hp-cta-btn--text">
-              {homePage?.approachSecondaryCta || "Our services"} <ArrowRight size={17} />
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* ══════════════════════════════════════════
-          WHY OASIS
-      ══════════════════════════════════════════ */}
-      <section className="hp-section hp-why">
-        <div className="page-width">
-          <div className="hp-sec-head">
-            <p className="hp-label">Why Oasis</p>
-            <h2>Built for Ugandan farms.</h2>
-          </div>
-          <div className="hp-why__grid">
-            {whyOasis.map((item, i) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="hp-why__card"
-                  style={{ "--i": i } as React.CSSProperties}
-                >
-                  <span className="hp-why__icon"><Icon size={24} /></span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          SERVICES
-      ══════════════════════════════════════════ */}
-      <section className="hp-section hp-services">
-        <div className="page-width">
-          <div className="hp-sec-head hp-sec-head--row">
-            <div>
-              <p className="hp-label">{homePage?.servicesEyebrow || "Services"}</p>
-              <h2>{homePage?.servicesHeading || "Complete irrigation support."}</h2>
-            </div>
-            <Link href="/services/" className="hp-text-link">
-              {homePage?.servicesLinkLabel || "All services"} <ArrowUpRight size={15} />
-            </Link>
-          </div>
-          <div className="hp-svc-grid">
-            {content.services.map((s, i) => (
+        <div className="v2-hero__content page-width">
+          <div className="v2-hero__inner">
+            <p className="v2-eyebrow">
+              <MapPin size={12} /> Uganda — Kampala &amp; Gulu
+            </p>
+            <h1 className="v2-hero__h1">
+              Smarter water.<br />
+              <span className="v2-hero__h1-line2">Better farms.</span>
+            </h1>
+            <p className="v2-hero__sub">
+              Drip irrigation, solar pumps, boreholes and full installation
+              support — designed for growers across Uganda.
+            </p>
+            <div className="v2-hero__actions">
               <Link
-                key={s.slug}
-                href={`/services/${s.slug}/`}
-                className="hp-svc-card"
-                style={{ "--i": i } as React.CSSProperties}
+                href={whatsappLink("Hello Oasis, I'd like an irrigation quote for my farm.")}
+                target="_blank" rel="noreferrer"
+                className="v2-btn v2-btn--light"
               >
-                <div className="hp-svc-card__img">
-                  <Image src={s.image} alt={s.alt} fill sizes="400px" />
-                  <div className="hp-svc-card__dim" />
-                </div>
-                <div className="hp-svc-card__body">
-                  <span className="hp-svc-card__num">{s.number}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.description}</p>
-                  <span className="hp-svc-card__arrow">
+                <MessageCircle size={17} /> Get an irrigation quote
+              </Link>
+              <Link href="/services/" className="v2-btn v2-btn--ghost">
+                Our services <ArrowRight size={16} />
+              </Link>
+            </div>
+            <a href={`tel:${company.phone}`} className="v2-hero__phone">
+              <Phone size={14} /> {company.phoneDisplay}
+            </a>
+          </div>
+
+          {/* Stat chips — bottom of hero */}
+          <div className="v2-hero__stats" aria-label="Quick facts">
+            {stats.map((s) => (
+              <div key={s.label} className="v2-stat">
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scroll cue */}
+        <span className="v2-hero__scroll" aria-hidden="true" />
+      </section>
+
+      {/* ══════════════════════════════════════════
+          INTRO STRIP
+      ══════════════════════════════════════════ */}
+      <section className="v2-intro">
+        <div className="page-width v2-intro__inner">
+          <p className="v2-intro__text">
+            Oasis Irrigation Solutions supplies and installs practical irrigation
+            systems for farms growing maize, horticulture, coffee, vegetables and
+            more — across Uganda.
+          </p>
+          <Link href="/about/" className="v2-intro__link">
+            About Oasis <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          WHAT WE DO — split panels
+      ══════════════════════════════════════════ */}
+      <section className="v2-section v2-what">
+        <div className="page-width">
+          <div className="v2-sec-head">
+            <span className="v2-label">What we do</span>
+            <h2>Water. Installed. Maintained.</h2>
+          </div>
+
+          {/* Panel A — image left */}
+          <div className="v2-panel">
+            <div className="v2-panel__img v2-panel__img--a">
+              <Image
+                src="/images/drip-lines-on-crops.webp"
+                alt="Drip irrigation lines beside crops in a Ugandan field"
+                fill sizes="(max-width:900px) 100vw, 50vw"
+                className="v2-panel__photo"
+              />
+              <div className="v2-panel__tag">Drip irrigation · Uganda</div>
+            </div>
+            <div className="v2-panel__copy">
+              <h3>Drip irrigation &amp; installation</h3>
+              <p>
+                We plan drip systems around your crops, field size and water
+                source. Layouts cover vegetable beds, tree lines, greenhouse
+                rows and open-field crops like maize, coffee and horticulture.
+              </p>
+              <Link href="/services/irrigation/" className="v2-panel__link">
+                Irrigation services <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Panel B — image right */}
+          <div className="v2-panel v2-panel--flip">
+            <div className="v2-panel__img v2-panel__img--b">
+              <Image
+                src="/images/solar-water-system.jpg"
+                alt="Solar-powered water system at a Ugandan farm"
+                fill sizes="(max-width:900px) 100vw, 50vw"
+                className="v2-panel__photo"
+              />
+              <div className="v2-panel__tag">Solar water · Uganda</div>
+            </div>
+            <div className="v2-panel__copy">
+              <h3>Boreholes, pumps &amp; solar</h3>
+              <p>
+                Get water from a borehole, pond or other source — to storage,
+                your irrigation network or both. Solar pump options for farms
+                away from the grid.
+              </p>
+              <Link href="/services/boreholes/" className="v2-panel__link">
+                Water supply services <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Panel C — image left */}
+          <div className="v2-panel">
+            <div className="v2-panel__img v2-panel__img--c">
+              <Image
+                src="/images/irrigation-mainline-connections.webp"
+                alt="Irrigation mainline pipe connections being assembled"
+                fill sizes="(max-width:900px) 100vw, 50vw"
+                className="v2-panel__photo"
+              />
+              <div className="v2-panel__tag">Maintenance · Uganda</div>
+            </div>
+            <div className="v2-panel__copy">
+              <h3>Repairs &amp; maintenance</h3>
+              <p>
+                Leaks, blockages, low flow or failed components — share the
+                issue and we will advise on inspection and practical next steps.
+                Photos and system details help.
+              </p>
+              <Link href="/services/repairs-maintenance/" className="v2-panel__link">
+                Maintenance support <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          SERVICES — editorial numbered list
+      ══════════════════════════════════════════ */}
+      <section className="v2-section v2-services">
+        <div className="page-width">
+          <div className="v2-sec-head v2-sec-head--row">
+            <div>
+              <span className="v2-label">Services</span>
+              <h2>Everything you need on one farm.</h2>
+            </div>
+            <Link href="/services/" className="v2-sec-link">
+              All services <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <ul className="v2-svc-list" role="list">
+            {services.map((s) => (
+              <li key={s.n}>
+                <Link href={s.href} className="v2-svc-row">
+                  <span className="v2-svc-row__n">{s.n}</span>
+                  <span className="v2-svc-row__label">{s.label}</span>
+                  <span className="v2-svc-row__arrow">
                     <ArrowUpRight size={18} />
                   </span>
-                </div>
-              </Link>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          PRODUCTS — horizontal scroll strip
+      ══════════════════════════════════════════ */}
+      <section className="v2-section v2-products">
+        <div className="page-width">
+          <div className="v2-sec-head v2-sec-head--row">
+            <div>
+              <span className="v2-label">Products</span>
+              <h2>Irrigation equipment, in stock.</h2>
+            </div>
+            <Link href="/products/" className="v2-sec-link">
+              View all <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
+        <div className="v2-products__scroll">
+          {products.map((p, i) => (
+            <article key={p.name} className="v2-prod" style={{ "--i": i } as React.CSSProperties}>
+              <div className="v2-prod__img">
+                <Image src={p.image} alt={p.alt} fill sizes="380px" />
+                <div className="v2-prod__scrim" />
+              </div>
+              <div className="v2-prod__body">
+                <span className="v2-prod__cat">{p.detail}</span>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <Link
+                  href={whatsappLink(`Hello Oasis, I'd like to request a quote for: ${p.name}`)}
+                  target="_blank" rel="noreferrer"
+                  className="v2-prod__cta"
+                >
+                  Request a quote <ArrowUpRight size={13} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          WHY OASIS — alternating icon rows
+      ══════════════════════════════════════════ */}
+      <section className="v2-section v2-why">
+        <div className="page-width">
+          <div className="v2-sec-head">
+            <span className="v2-label">Why Oasis</span>
+            <h2>Built for Ugandan farms.</h2>
+          </div>
+          <div className="v2-why__grid">
+            {reasons.map((r, i) => {
+              const Icon = r.icon;
+              return (
+                <div key={r.title} className="v2-reason" style={{ "--i": i } as React.CSSProperties}>
+                  <span className="v2-reason__icon"><Icon size={22} /></span>
+                  <div>
+                    <h3>{r.title}</h3>
+                    <p>{r.body}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════
-          GALLERY
+          GALLERY — masonry-style grid
       ══════════════════════════════════════════ */}
-      <section className="hp-section hp-gallery">
+      <section className="v2-section v2-gallery">
         <div className="page-width">
-          <div className="hp-sec-head hp-sec-head--row">
+          <div className="v2-sec-head v2-sec-head--row">
             <div>
-              <p className="hp-label">{homePage?.galleryEyebrow || "Field work"}</p>
-              <h2>{homePage?.galleryHeading || "Projects across Uganda."}</h2>
+              <span className="v2-label">From the field</span>
+              <h2>Projects across Uganda.</h2>
             </div>
-            <Link href="/projects/" className="hp-text-link">
-              {homePage?.galleryLinkLabel || "See all projects"} <ArrowUpRight size={15} />
+            <Link href="/projects/" className="v2-sec-link">
+              See all projects <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="hp-gallery__grid">
-            {content.fieldPhotos.slice(0, 7).map((ph, i) => (
+          <div className="v2-gallery__grid">
+            {photos.map((ph, i) => (
               <figure
                 key={ph.image}
-                className={`hp-gallery__item${i === 0 ? " hp-gallery__item--hero" : ""}`}
+                className={`v2-gal-item v2-gal-item--${i}`}
                 style={{ "--i": i } as React.CSSProperties}
               >
-                <Image src={ph.image} alt={ph.alt} fill sizes="(max-width:600px) 100vw, 50vw" />
-                <div className="hp-gallery__shade" />
+                <Image src={ph.image} alt={ph.alt} fill sizes="(max-width:600px) 100vw, 40vw" />
+                <div className="v2-gal-item__shade" />
                 <figcaption>
                   <span>{ph.type}</span>
                   <strong>{ph.caption}</strong>
@@ -570,52 +370,74 @@ export default async function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════
-          FINAL CTA
+          PROCESS — 3 steps, horizontal timeline
       ══════════════════════════════════════════ */}
-      <section className="hp-final-cta">
-        <div className="page-width hp-final-cta__inner">
-          <div className="hp-final-cta__body">
-            <p className="hp-label">{homePage?.ctaEyebrow || "Let’s plan your next step"}</p>
-            <h2>{homePage?.ctaHeading || "Ready to make every drop count?"}</h2>
-            <p className="hp-final-cta__lead">
-              {homePage?.ctaLead ||
-                "Tell us about your farm and water source. We’ll help you explore an irrigation approach that fits your needs."}
-            </p>
-            <div className="hp-final-cta__actions">
-              <Link
-                href={whatsappLink(homePage?.ctaWhatsappMessage || "Hello Oasis, I'd like to discuss an irrigation project for my farm.")}
-                target="_blank" rel="noreferrer"
-                className="hp-cta-btn hp-cta-btn--primary"
-              >
-                <MessageCircle size={18} /> {homePage?.ctaPrimaryCta || "Chat on WhatsApp"}
-              </Link>
-              <Link href="/contact/" className="hp-cta-btn hp-cta-btn--outline">
-                {homePage?.ctaSecondaryCta || "Contact us"} <ArrowRight size={17} />
-              </Link>
+      <section className="v2-section v2-process">
+        <div className="page-width">
+          <div className="v2-sec-head">
+            <span className="v2-label">How to start</span>
+            <h2>From first message to working system.</h2>
+          </div>
+          <div className="v2-steps">
+            <div className="v2-step">
+              <div className="v2-step__num">1</div>
+              <div className="v2-step__line" aria-hidden="true" />
+              <h3>Tell us about your farm</h3>
+              <p>Share your crop, water source, field size and what you need. No technical knowledge required.</p>
             </div>
-            <div className="hp-final-cta__locations">
-              <MapPin size={15} aria-hidden="true" />
-              <span>{homePage?.ctaLocationsLabel || "Serving growers throughout Uganda · Offices in Kampala and Gulu"}</span>
+            <div className="v2-step">
+              <div className="v2-step__num">2</div>
+              <div className="v2-step__line" aria-hidden="true" />
+              <h3>We plan the right system</h3>
+              <p>Our team recommends suitable equipment, pipe routes and installation based on your farm details.</p>
+            </div>
+            <div className="v2-step">
+              <div className="v2-step__num">3</div>
+              <h3>We deliver &amp; install</h3>
+              <p>Equipment sourced, installed on-site. We stay available for maintenance and follow-up.</p>
             </div>
           </div>
-          <figure className="hp-final-cta__visual">
-            <Image
-              src={
-                homePage?.ctaImage?.url ||
-                "/images/irrigation-installation-team.jpg"
-              }
-              alt={
-                homePage?.ctaImage?.alt ||
-                "Oasis team installing water pipes at a farm"
-              }
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <figcaption>
-              <span>{homePage?.ctaImageCaption || "From planning to installation"}</span>
-              <strong>{homePage?.ctaImageNote || "Practical support, built around your farm."}</strong>
-            </figcaption>
-          </figure>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          FINAL CTA — dark full-width bar
+      ══════════════════════════════════════════ */}
+      <section className="v2-cta">
+        <div className="v2-cta__bg">
+          <Image
+            src="/images/irrigation-installation-team.jpg"
+            alt="Oasis team at a farm installation site"
+            fill sizes="100vw"
+            className="v2-cta__bg-img"
+          />
+          <div className="v2-cta__overlay" />
+        </div>
+        <div className="page-width v2-cta__inner">
+          <div className="v2-cta__copy">
+            <p className="v2-label" style={{ color: "#b5e48c" }}>Ready to start?</p>
+            <h2>Tell us about your farm.</h2>
+            <p className="v2-cta__lead">
+              Share your crop, water source and field size — we will help you
+              find the right irrigation approach for your farm in Uganda.
+            </p>
+          </div>
+          <div className="v2-cta__actions">
+            <Link
+              href={whatsappLink("Hello Oasis, I'd like to discuss an irrigation project for my farm.")}
+              target="_blank" rel="noreferrer"
+              className="v2-btn v2-btn--light"
+            >
+              <MessageCircle size={17} /> Chat on WhatsApp
+            </Link>
+            <Link href="/contact/" className="v2-btn v2-btn--ghost">
+              Contact us <ArrowRight size={16} />
+            </Link>
+            <div className="v2-cta__location">
+              <MapPin size={13} />
+              Kampala &amp; Gulu — serving growers across Uganda
+            </div>
+          </div>
         </div>
       </section>
 
